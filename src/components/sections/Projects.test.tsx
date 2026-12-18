@@ -26,13 +26,13 @@ describe("Projects", () => {
     }
   });
 
-  it("shows a 'Privado · En producción' badge and no link for private projects", () => {
+  it("shows the private badge (default 'Privado · En producción') and no link for private projects", () => {
     render(<Projects />);
 
     for (const project of projects.filter((p) => p.status === "private")) {
       const card = screen.getByTestId(`project-card-${project.name}`);
       expect(
-        within(card).getByText("Privado · En producción")
+        within(card).getByText(project.badgeLabel ?? "Privado · En producción")
       ).toBeInTheDocument();
       expect(within(card).queryByRole("link")).not.toBeInTheDocument();
     }

@@ -3,9 +3,11 @@ import {
   certifications,
   contactEmail,
   contactLinks,
+  experience,
   heroStats,
   navLinks,
   projects,
+  terminalLog,
 } from "./profile";
 
 describe("profile content invariants", () => {
@@ -26,11 +28,36 @@ describe("profile content invariants", () => {
 
   it("only shows the approved hero stats", () => {
     expect(heroStats.map((s) => `${s.value} ${s.label}`)).toEqual([
-      "3 centros SENA en producción",
-      "47 tests unitarios",
-      "1.5 años de experiencia",
-      "3 proveedores de IA integrados",
+      "~300 usuarios en producción",
+      "160+ pruebas en el chatbot RAG",
+      "3 apps con login único (SSO)",
+      "22 servidores parcheados sin caídas",
     ]);
+  });
+
+  it("never states the outdated RAG test count or cipher", () => {
+    const serialized = JSON.stringify({ experience, projects, terminalLog });
+    expect(serialized).not.toMatch(/\b47 tests\b/);
+    expect(serialized).not.toMatch(/AES-256-CBC/);
+  });
+
+  it("lists the internal platforms with honest status badges", () => {
+    const sso = projects.find((p) => p.name === "Central SSO (OpenID Connect)");
+    expect(sso?.status).toBe("private");
+    expect(sso?.badgeLabel).toBe("Privado · En stage");
+
+    const perfectStore = projects.find((p) => p.name === "Perfect Store");
+    expect(perfectStore?.status).toBe("private");
+    expect(perfectStore?.badgeLabel).toBe("Privado · En stage");
+
+    const aws = projects.find((p) => p.name === "Operación de infraestructura AWS");
+    expect(aws?.status).toBe("private");
+  });
+
+  it("links CompatiPC to its public repo", () => {
+    const compatipc = projects.find((p) => p.name === "CompatiPC");
+    expect(compatipc?.status).toBe("public");
+    expect(compatipc?.href).toBe("https://github.com/CristianGarcia7/backend-compaticpc");
   });
 
   it("uses a single, valid contact email for the mailto link", () => {
@@ -54,6 +81,7 @@ describe("profile content invariants", () => {
   it("never publishes the reference contact's phone number", () => {
     const serialized = JSON.stringify({ contactLinks, projects });
     expect(serialized).not.toMatch(/310\s?764\s?5964/);
+    expect(serialized).not.toMatch(/320\s?242\s?1115/);
   });
 
   it("links public projects to their repo and hides private repos", () => {

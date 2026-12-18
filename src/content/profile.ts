@@ -47,9 +47,9 @@ export type ProjectItem = {
   href?: string;
   featured?: boolean;
   /**
-   * Overrides the default "live" status badge text (e.g. for an internal
-   * tool that should read "Plataforma interna" instead of the default
-   * production-site label).
+   * Overrides the default status badge text for "live" and "private"
+   * projects (e.g. "Plataforma interna", or "Privado · En stage" for a
+   * private project that is not in production yet).
    */
   badgeLabel?: string;
 };
@@ -59,9 +59,9 @@ export const profile = {
   shortName: "Cristian García",
   title: "Backend Developer",
   location: "Bogotá D.C., Colombia",
-  experienceLabel: "+1.5 años de experiencia",
+  experienceLabel: "1 año y 8 meses de experiencia",
   summary:
-    "Backend Developer con un año y medio construyendo APIs y sistemas web en entornos de producción reales. Especializado en PHP/Laravel, NestJS y Python; bases de datos relacionales (MySQL, PostgreSQL); Docker; despliegue en Linux y AWS. He aportado a una aplicación institucional activa en tres centros del SENA a nivel nacional y al backend del sitio corporativo de Darnel sobre Laravel (WinterCMS). Comprometido con el código limpio, las arquitecturas escalables y las buenas prácticas de DevOps.",
+    "Backend Developer con 1 año y 8 meses construyendo y operando sistemas en producción en Omnicom Production (red BBDO). Diseño APIs REST con NestJS y TypeScript, llevo IA a producción (RAG y agentes LLM) y me encargo del despliegue y la operación en AWS. Construí Focus Tracker (API usada por ~300 colaboradores), un SSO central OpenID Connect para 3 aplicaciones internas, el backend de Perfect Store y un chatbot RAG con 160+ pruebas; además parcheé la seguridad de 22 servidores y ~200 sitios sin caídas. Antes aporté a una aplicación institucional activa en tres centros del SENA. Comprometido con el código limpio, las arquitecturas escalables y las buenas prácticas de DevOps.",
   photoUrl:
     "https://cpro7.wordpress.com/wp-content/uploads/2025/01/img_20240520_121732.jpg",
   photoAlt: "Foto de perfil de Cristian García",
@@ -98,10 +98,10 @@ export const contactLinks: ContactLink[] = [
 ];
 
 export const heroStats: Stat[] = [
-  { label: "centros SENA en producción", value: "3" },
-  { label: "tests unitarios", value: "47" },
-  { label: "años de experiencia", value: "1.5" },
-  { label: "proveedores de IA integrados", value: "3" },
+  { label: "usuarios en producción", value: "~300" },
+  { label: "pruebas en el chatbot RAG", value: "160+" },
+  { label: "apps con login único (SSO)", value: "3" },
+  { label: "servidores parcheados sin caídas", value: "22" },
 ];
 
 export const experience: ExperienceItem[] = [
@@ -110,11 +110,11 @@ export const experience: ExperienceItem[] = [
     company: "OMC Production",
     period: "Junio 2026 — Actualidad",
     bullets: [
-      "APIs REST con NestJS aplicando buenas prácticas de arquitectura, escalabilidad y código limpio.",
-      "Construcción e integración de agentes de IA en producción dentro de servicios backend.",
-      "Despliegues con pipelines CI/CD sobre AWS.",
-      "Modelado y administración de MySQL y PostgreSQL.",
-      "Mantenimiento del sitio corporativo de Darnel con Laravel (WinterCMS).",
+      "Focus Tracker: API REST con NestJS + PostgreSQL usada por ~300 colaboradores, con Redis, colas BullMQ, S3, SES y 500+ pruebas automatizadas.",
+      "Central SSO: diseñé y lideré un login único OpenID Connect multi-tenant (NestJS, oidc-provider) para 3 aplicaciones internas, con PKCE y roles por app.",
+      "Perfect Store: backend NestJS + Prisma de una plataforma de imágenes de producto con IA, con RBAC de 4 roles y 58 permisos.",
+      "Operación de la infraestructura AWS: parcheo de seguridad de 22 servidores y ~200 sitios sin caídas, migraciones y control de accesos IAM.",
+      "CI/CD con Bitbucket Pipelines, OIDC y AWS SSM; mantenimiento del backend multi-país de Darnel (Laravel/WinterCMS).",
     ],
   },
   {
@@ -125,7 +125,7 @@ export const experience: ExperienceItem[] = [
       "Backend del sitio corporativo de Darnel (Laravel/WinterCMS): gestión de contenido, formularios, soporte multilenguaje.",
       "Plugin de WordPress con sistema RAG completo: indexa el contenido del sitio y responde preguntas con IA (OpenAI, Gemini o Claude).",
       "Búsqueda híbrida (vectorial + fulltext) con reranking y streaming en tiempo real vía Server-Sent Events.",
-      "Enfoque de producción: cifrado AES-256-CBC de claves API, rate limiting por IP, cola de indexación asíncrona, 47 tests unitarios con PHPUnit.",
+      "Enfoque de producción: cifrado AES-256-GCM de claves API, rate limiting, cola de indexación asíncrona y 160+ pruebas con PHPUnit en CI.",
       "Git flow en equipo (ramas, PRs, code review); refactor de módulos reduciendo deuda técnica.",
     ],
   },
@@ -173,7 +173,7 @@ export const certifications: CertificationItem[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: "Backend",
-    items: ["PHP", "Laravel", "NestJS", "Node.js", "Python", "TypeScript"],
+    items: ["PHP", "Laravel", "NestJS", "Node.js", "Python", "TypeScript", "OpenID Connect / OAuth 2.0", "BullMQ"],
   },
   {
     category: "IA",
@@ -189,7 +189,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: "Bases de datos",
-    items: ["MySQL", "PostgreSQL", "MongoDB"],
+    items: ["MySQL", "PostgreSQL", "Redis", "MongoDB"],
   },
   {
     category: "DevOps",
@@ -219,8 +219,8 @@ export const projects: ProjectItem[] = [
   {
     name: "Tracker Focus",
     description:
-      "Plataforma interna para registrar, visualizar y hacer seguimiento a los proyectos operativos de la iniciativa Focus. Responsable del backend y los despliegues: NestJS, PostgreSQL, AWS y sus servicios, con pipeline de CI/CD en Bitbucket mediante hooks.",
-    tags: ["NestJS", "PostgreSQL", "AWS", "Bitbucket Pipelines", "CI/CD", "DevOps"],
+      "Plataforma interna para registrar y hacer seguimiento a los proyectos de la iniciativa Focus, usada por ~300 colaboradores. Responsable del backend, la API y los despliegues: NestJS 11 + PostgreSQL, JWT con refresh tokens y visibilidad por roles y áreas, archivos en S3 con URLs prefirmadas, correos con SES vía cola BullMQ, Redis para rate limiting y caché, PM2 en clúster, 500+ pruebas automatizadas y un servidor MCP para consultarla desde Claude.",
+    tags: ["NestJS", "PostgreSQL", "Redis", "BullMQ", "AWS", "Bitbucket Pipelines", "MCP"],
     status: "live",
     href: "https://focus-ocx.online",
     featured: true,
@@ -229,8 +229,34 @@ export const projects: ProjectItem[] = [
   {
     name: "Asistente RAG para WordPress",
     description:
-      "Plugin de WordPress con un sistema RAG completo: indexa el contenido del sitio y responde preguntas con IA (OpenAI, Gemini o Claude). Búsqueda híbrida vectorial + fulltext con reranking, streaming en tiempo real vía Server-Sent Events, cifrado AES-256-CBC de claves API, rate limiting por IP, cola de indexación asíncrona y 47 tests unitarios con PHPUnit.",
+      "Plugin de WordPress con un sistema RAG completo: indexa el contenido del sitio y responde preguntas con IA (OpenAI, Gemini o Claude). Búsqueda híbrida vectorial + fulltext con reranking, streaming en tiempo real vía Server-Sent Events, cifrado AES-256-GCM de claves API, tokens de sesión firmados, rate limiting, cola de indexación asíncrona y 160+ pruebas con CI en Bitbucket Pipelines (PHPUnit, PHPStan y evaluación automática de calidad del RAG).",
     tags: ["PHP", "WordPress", "RAG", "SSE", "OpenAI", "Gemini", "Claude", "PHPUnit"],
+    status: "private",
+    featured: true,
+  },
+  {
+    name: "Central SSO (OpenID Connect)",
+    description:
+      "Servicio central de inicio de sesión que diseñé y lideré de punta a punta: una sola cuenta para 3 aplicaciones internas y 2 clientes. Authorization Code con PKCE, Client Credentials para la API de administración, back-channel logout y cierre de sesión por app; roles por aplicación, invitaciones, bloqueo por intentos fallidos y contraseñas con argon2id. Panel de administración en Next.js y 61 archivos de pruebas (Jest).",
+    tags: ["NestJS", "OpenID Connect", "OAuth 2.0", "PostgreSQL", "Redis", "AWS SES", "Next.js"],
+    status: "private",
+    featured: true,
+    badgeLabel: "Privado · En stage",
+  },
+  {
+    name: "Perfect Store",
+    description:
+      "Backend de una plataforma para agencias y marcas que genera imágenes de producto con IA: jerarquía Agencia → Cliente → Marca → SKU, cuotas por cliente y RBAC administrable con 4 roles y 58 permisos. Integración con AWS Bedrock y Google Gemini; despliegue de staging con Bitbucket Pipelines + OIDC + AWS SSM, sin llaves de larga duración.",
+    tags: ["NestJS", "Prisma", "PostgreSQL", "AWS Bedrock", "Gemini", "RBAC"],
+    status: "private",
+    featured: true,
+    badgeLabel: "Privado · En stage",
+  },
+  {
+    name: "Operación de infraestructura AWS",
+    description:
+      "Opero la infraestructura AWS que aloja los sitios y aplicaciones de clientes de la agencia. Parcheé la seguridad de PHP en 22 servidores y ~200 sitios con verificación antes y después y snapshots EBS, sin un solo sitio caído; lideré la respuesta a incidentes y el endurecimiento (rotación de credenciales IAM, acceso cerrado por defecto) y migré aplicaciones a la cuenta AWS corporativa con SSO y roles de mínimo privilegio.",
+    tags: ["AWS", "EC2", "SSM", "IAM", "Linux", "Nginx", "Bash"],
     status: "private",
     featured: true,
   },
@@ -241,6 +267,14 @@ export const projects: ProjectItem[] = [
     tags: ["PHP", "MySQL", "Linux"],
     status: "private",
     featured: true,
+  },
+  {
+    name: "CompatiPC",
+    description:
+      "API que dice si un componente (RAM, disco, procesador, GPU, fuente, batería o cargador) es compatible con un equipo antes de comprarlo. Reglas técnicas deterministas antes de la IA y análisis con Google Gemini validado con Zod; si la IA falla, responde con las reglas y nunca inventa un veredicto. Sesiones en cookie httpOnly, rate limiting y exportación a PDF.",
+    tags: ["NestJS", "TypeScript", "PostgreSQL", "Gemini", "Zod", "PDF"],
+    status: "public",
+    href: "https://github.com/CristianGarcia7/backend-compaticpc",
   },
   {
     name: "vcsiigo",
@@ -288,7 +322,7 @@ export const projects: ProjectItem[] = [
  * Lines shown in the Hero "terminal" card, simulating a real request to the
  * RAG agent described in `experience` and `projects` below. Every technical
  * detail here (hybrid search, reranking, SSE streaming, the providers, the
- * 47 unit tests) is already stated elsewhere in this file — nothing new is
+ * 160+ tests) is already stated elsewhere in this file — nothing new is
  * claimed here, this is just a presentational reframing of those facts.
  */
 export const terminalLog: string[] = [
@@ -298,7 +332,7 @@ export const terminalLog: string[] = [
   "> reranking de resultados antes de responder",
   "> streaming de la respuesta via Server-Sent Events",
   "> proveedor de IA: OpenAI | Gemini | Claude",
-  "> 47 tests unitarios con PHPUnit ✓",
+  "> 160+ pruebas con PHPUnit en CI ✓",
 ];
 
 export const navLinks = [

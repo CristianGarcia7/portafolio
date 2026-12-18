@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  * Public projects link out to their exact GitHub `href`; live projects link
  * out to their real site with a "Ver sitio" link and a status badge
  * (`badgeLabel`, defaulting to "En producción · sitio web"); private ones
- * show a "Privado · En producción" badge instead of a link, since there is
+ * show a private badge (`badgeLabel`, defaulting to "Privado · En producción") instead of a link, since there is
  * nothing public to send visitors to.
  */
 export function Projects() {
@@ -33,7 +33,9 @@ export function Projects() {
                     {project.name}
                   </h3>
                   {project.status === "private" ? (
-                    <Badge variant="default">Privado · En producción</Badge>
+                    <Badge variant="default">
+                      {project.badgeLabel ?? "Privado · En producción"}
+                    </Badge>
                   ) : project.status === "live" ? (
                     <Badge variant="success">
                       {project.badgeLabel ?? "En producción · sitio web"}
