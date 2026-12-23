@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  awards,
   certifications,
   contactEmail,
   contactLinks,
@@ -13,6 +14,11 @@ import {
 describe("profile content invariants", () => {
   it("keeps certifications faithful to the CV (no invented issuers)", () => {
     expect(certifications).toEqual([
+      {
+        title: "Nest: Desarrollo backend escalable con Node",
+        issuer: "Udemy · Fernando Herrera",
+        year: "2026",
+      },
       { title: "Programación con JavaScript", issuer: "Meta", year: "2025" },
       { title: "JavaScript Interactivo", year: "2024" },
       { title: "SQL Interactivo", year: "2024" },
@@ -24,6 +30,17 @@ describe("profile content invariants", () => {
     // fixture still reflects that (guards against silently inventing one).
     const withoutIssuer = certifications.filter((c) => !c.issuer);
     expect(withoutIssuer).toHaveLength(2);
+  });
+
+  it("lists the SENASOFT 2025 national second place as an award", () => {
+    expect(awards).toEqual([
+      {
+        title:
+          "Segundo puesto nacional en desarrollo de software — SENASOFT 2025",
+        issuer: "SENA",
+        year: "2025",
+      },
+    ]);
   });
 
   it("only shows the approved hero stats", () => {

@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { certifications, education } from "@/content/profile";
+import { awards, certifications, education } from "@/content/profile";
 import { Education } from "./Education";
 
 describe("Education", () => {
@@ -40,6 +40,20 @@ describe("Education", () => {
       for (const otherIssuer of issuers) {
         expect(within(card).queryByText(otherIssuer)).not.toBeInTheDocument();
       }
+    }
+  });
+
+  it("renders every award with its issuer and year", () => {
+    render(<Education />);
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Reconocimientos" })
+    ).toBeInTheDocument();
+    for (const award of awards) {
+      const card = screen.getByTestId(`award-item-${award.title}`);
+      expect(within(card).getByText(award.title)).toBeInTheDocument();
+      expect(within(card).getByText(award.issuer)).toBeInTheDocument();
+      expect(within(card).getByText(award.year)).toBeInTheDocument();
     }
   });
 

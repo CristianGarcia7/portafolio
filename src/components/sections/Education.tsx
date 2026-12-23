@@ -1,8 +1,8 @@
 import { Badge, Card, Reveal, SectionHeading } from "@/components/ui";
-import { certifications, education } from "@/content/profile";
+import { awards, certifications, education } from "@/content/profile";
 
 /**
- * `education` and `certifications` rendered as two columns of cards.
+ * `education` on one column; `awards` and `certifications` on the other.
  * Languages already show in `About` (see `heroStats`/`languages` there), so
  * they're intentionally not repeated here.
  */
@@ -43,6 +43,30 @@ export function Education() {
 
           <div className="flex flex-col gap-4">
             <h3 className="font-mono text-sm tracking-wide text-accent">
+              Reconocimientos
+            </h3>
+            <ul className="flex flex-col gap-3">
+              {awards.map((award) => (
+                <li key={award.title}>
+                  <Reveal>
+                    <Card
+                      data-testid={`award-item-${award.title}`}
+                      className="p-5"
+                    >
+                      <p className="text-sm font-medium text-foreground">
+                        {award.title}
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <Badge variant="accent">{award.issuer}</Badge>
+                        <Badge>{award.year}</Badge>
+                      </div>
+                    </Card>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-6 font-mono text-sm tracking-wide text-accent">
               Certificaciones
             </h3>
             <ul className="flex flex-col gap-3">

@@ -29,6 +29,12 @@ export type CertificationItem = {
   year: string;
 };
 
+export type AwardItem = {
+  title: string;
+  issuer: string;
+  year: string;
+};
+
 export type SkillGroup = {
   category: string;
   items: string[];
@@ -165,9 +171,22 @@ export const education: EducationItem[] = [
 ];
 
 export const certifications: CertificationItem[] = [
+  {
+    title: "Nest: Desarrollo backend escalable con Node",
+    issuer: "Udemy · Fernando Herrera",
+    year: "2026",
+  },
   { title: "Programación con JavaScript", issuer: "Meta", year: "2025" },
   { title: "JavaScript Interactivo", year: "2024" },
   { title: "SQL Interactivo", year: "2024" },
+];
+
+export const awards: AwardItem[] = [
+  {
+    title: "Segundo puesto nacional en desarrollo de software — SENASOFT 2025",
+    issuer: "SENA",
+    year: "2025",
+  },
 ];
 
 export const skillGroups: SkillGroup[] = [
